@@ -49,6 +49,7 @@ Store profile: https://apify.com/henryklimes
 - [Workday jobs API](https://henryklimes.github.io/cleanrows-site/workday-jobs-api/)
 - [Export myworkdayjobs.com jobs to CSV](https://henryklimes.github.io/cleanrows-site/export-myworkdayjobs-jobs-to-csv/)
 - [Which ATS does a company use?](https://henryklimes.github.io/cleanrows-site/which-ats-does-a-company-use/)
+- [How to find which ATS a company uses](https://henryklimes.github.io/cleanrows-site/how-to-find-which-ats-a-company-uses/)
 - [Which ATS does Google, Amazon or Microsoft use?](https://henryklimes.github.io/cleanrows-site/which-ats-does-google-use/)
 - [Does a company use Greenhouse?](https://henryklimes.github.io/cleanrows-site/does-a-company-use-greenhouse/)
 - [Which companies use Workday for hiring?](https://henryklimes.github.io/cleanrows-site/which-companies-use-workday-for-hiring/)

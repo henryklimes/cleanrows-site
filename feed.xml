@@ -5,7 +5,7 @@
   <link>https://henryklimes.github.io/cleanrows-site/</link>
   <description>Data reports and guides from Cleanrows Apify Actors.</description>
   <language>en</language>
-  <lastBuildDate>Wed, 25 Nov 2026 09:00:00 +0100</lastBuildDate>
+  <lastBuildDate>Mon, 30 Nov 2026 09:00:00 +0100</lastBuildDate>
   <item>
     <title>AI tools search interest in the US, week to 23 November 2026</title>
     <link>https://henryklimes.github.io/cleanrows-site/reports/2026-11-23-ai-tools-search-interest/</link>
@@ -33,6 +33,13 @@
     <guid>https://henryklimes.github.io/cleanrows-site/reports/2026-11-15-ai-startup-hiring/</guid>
     <pubDate>Sun, 15 Nov 2026 09:00:00 +0100</pubDate>
     <description>Snapshot of public job boards taken on 15 November 2026 at 13:11 CET. Data collected with ATS Jobs Feed by Cleanrows. Every number below comes from that…</description>
+  </item>
+  <item>
+    <title>How to find which ATS a company uses, from its domain</title>
+    <link>https://henryklimes.github.io/cleanrows-site/how-to-find-which-ats-a-company-uses/</link>
+    <guid>https://henryklimes.github.io/cleanrows-site/how-to-find-which-ats-a-company-uses/</guid>
+    <pubDate>Mon, 30 Nov 2026 09:00:00 +0100</pubDate>
+    <description>A short Python script that finds a company&#x27;s applicant tracking system and board ID from a domain, plus where a homepage crawl stops working.</description>
   </item>
   <item>
     <title>Clearbit alternative: enrich companies from their website</title>

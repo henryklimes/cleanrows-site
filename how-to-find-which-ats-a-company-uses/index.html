@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to find which ATS a company uses, from its domain · Cleanrows</title>
+  <meta name="description" content="A short Python script that finds a company&#x27;s applicant tracking system and board ID from a domain, plus where a homepage crawl stops working.">
+  <link rel="canonical" href="https://henryklimes.github.io/cleanrows-site/how-to-find-which-ats-a-company-uses/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How to find which ATS a company uses, from its domain">
+  <meta property="og:description" content="A short Python script that finds a company&#x27;s applicant tracking system and board ID from a domain, plus where a homepage crawl stops working.">
+  <meta property="og:url" content="https://henryklimes.github.io/cleanrows-site/how-to-find-which-ats-a-company-uses/">
+  <meta property="og:site_name" content="Cleanrows">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="How to find which ATS a company uses, from its domain">
+  <meta name="twitter:description" content="A short Python script that finds a company&#x27;s applicant tracking system and board ID from a domain, plus where a homepage crawl stops working.">
+  <link rel="alternate" type="application/rss+xml" title="Cleanrows reports" href="../feed.xml">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "How to find which ATS a company uses, from its domain",
+      "description": "A short Python script that finds a company's applicant tracking system and board ID from a domain, plus where a homepage crawl stops working.",
+      "url": "https://henryklimes.github.io/cleanrows-site/how-to-find-which-ats-a-company-uses/",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Cleanrows",
+        "url": "https://henryklimes.github.io/cleanrows-site/"
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do I need an API key to find a company's ATS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The script above only reads public HTML and public board APIs (Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Recruitee). None of those list endpoints requires a key."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why did Adobe come back empty?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Adobe's public careers experience is a JavaScript career site (Phenom). The Workday board URL is not in the static HTML, so a simple link crawler misses it. Enterprise employers often look like this."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I get the actual job listings once I know the ATS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Call that ATS's public board API with the ID the script returned, or run ATS Jobs Feed (and Workday Jobs Scraper for .myworkdayjobs.com sites)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I watch for hiring changes over time?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Save the ATS, board ID and job count, then compare on a schedule. The Detector's weekly hiring-changes alert is a ready-made version of that."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+  <header class="site">
+    <div class="wrap bar">
+      <a class="logo" href="../">Clean<span>rows</span></a>
+      <nav class="primary"><a href="../">Home</a><a href="../reports/">Reports</a><a href="https://apify.com/henryklimes">Apify Store</a></nav>
+    </div>
+  </header>
+  <main>
+    <p class="crumbs"><a href="../">Home</a> / <span>How to find which ATS a company uses, from its domain</span></p>
+    <div class="wrap prose">
+  <div class="measure">
+    <p class="kicker">Recruiting data</p>
+    <h1>How to find which ATS a company uses, from its domain</h1>
+    <p class="meta">A short Python script that finds a company&#x27;s applicant tracking system and board ID from a domain, plus where a homepage crawl stops working.</p>
+    <p>If you are building a job board, a hiring-signal tool, or an outreach list, the first practical question is often not &quot;what jobs are open&quot; but &quot;where does this company post them?&quot; The answer is an applicant tracking system (ATS) and a board ID. Guessing the ID from the brand name is unreliable, and many companies hide the careers page a click or two off the homepage.</p>
+<p>This walkthrough uses only the Python standard library. There is no API key. It was run on 30 November 2026 (Europe/Amsterdam) against five well-known domains.</p>
+<h2>The idea</h2>
+<ol><li>Fetch the company homepage and collect links.</li><li>Follow obvious Careers / Jobs links, and also try common paths such as <code>/careers</code>.</li><li>If a URL points at a known ATS host (<code>boards.greenhouse.io</code>, <code>jobs.lever.co</code>, <code>jobs.ashbyhq.com</code>, <code>apply.workable.com</code>, <code>*.myworkdayjobs.com</code>, and so on), take the board ID from the path.</li><li>If the HTML never names an ATS, probe a few public board APIs with the domain&#x27;s first label (<code>stripe</code> from stripe.com). A positive job count is a useful hint, not a proof that you found every board the company uses.</li><li>Once you have an ID, call that ATS&#x27;s public board API and count openings.</li></ol>
+<p>This is enough for many startups. It is not enough for every employer, as the Adobe row below shows.</p>
+<h2>What the script found</h2>
+<div class="table-wrap"><table><thead><tr><th>Domain</th><th>ATS</th><th>Board ID</th><th>Open jobs</th><th>How it was found</th></tr></thead><tbody><tr><td>stripe.com</td><td>Greenhouse</td><td>stripe</td><td>771</td><td>Public API at the company slug. The careers page did not expose the board host.</td></tr><tr><td>notion.so</td><td>Ashby</td><td>notion</td><td>174</td><td>Link on the careers page</td></tr><tr><td>huggingface.co</td><td>Workable</td><td>huggingface</td><td>9</td><td>Link already on the homepage</td></tr><tr><td>adobe.com</td><td>(not found)</td><td>—</td><td>—</td><td><code>/careers.html</code> loaded, but no ATS host appeared in the HTML</td></tr><tr><td>figma.com</td><td>Greenhouse</td><td>figma</td><td>140</td><td>Link on the careers page</td></tr></tbody></table></div>
+<p>A few caveats, all visible in the raw output:</p>
+<ul><li>Job counts are a snapshot. Companies add and close roles every day, and some post the same role once per location, which inflates the number.</li><li>The first ATS link on a careers page is sometimes a single job URL (<code>…/figma/jobs/5813967004</code>, or an Ashby posting UUID). The board ID is still the first path segment (<code>figma</code>, <code>notion</code>), not the job id.</li><li>Stripe&#x27;s careers page redirected to a localised <code>/nl/careers</code> URL from this network and never linked to <code>boards.greenhouse.io</code>. The Greenhouse public API still answered at <code>stripe</code>. That slug probe is a fallback, not a complete inventory.</li></ul>
+<h2>Where a short crawl stops: Adobe</h2>
+<p>Adobe is the useful failure. The homepage and <code>adobe.com/careers.html</code> both load fine. The careers page points at <code>careers.adobe.com</code>, which is a <a href="https://www.phenom.com/">Phenom People</a> career site. That page is large, largely JavaScript, and it does not contain a <code>*.myworkdayjobs.com</code> URL in the HTML. Adobe does have a Workday board (it lives at <code>adobe.wd5.myworkdayjobs.com</code>), but a script that only follows <code>&lt;a href&gt;</code> and looks for known hosts will not see it.</p>
+<p>The same pattern shows up on other large employers: a branded careers experience in front, Workday (or another enterprise ATS) behind it, and the board URL only after a client-side request. A homepage crawl also misses less common ATS products and anything that is only available after executing JavaScript.</p>
+<h2>After you have the board ID</h2>
+<p>For Greenhouse, Lever, Ashby, Workable and similar systems, the public board API is enough to list titles, locations and apply URLs. There is a worked example in <a href="../scrape-greenhouse-jobs/">Scrape a Greenhouse job board to JSON or CSV</a>, and shorter notes for <a href="../lever-jobs-api/">Lever</a>, <a href="../ashby-jobs-api/">Ashby</a> and <a href="../workable-jobs-api/">Workable</a>. Workday is a different shape; see <a href="../export-myworkdayjobs-jobs-to-csv/">Export myworkdayjobs.com jobs to CSV</a>.</p>
+<p>If you would rather not maintain one client per ATS, <a href="https://apify.com/henryklimes/ats-jobs-feed">Greenhouse, Lever &amp; Ashby Jobs Scraper – ATS Jobs Feed</a> normalises those public boards into one JSON or CSV schema. $1.50 per 1,000 jobs (about 33 CZK). It now also accepts company names or domains, so you do not always have to type the board ID. For a daily &quot;only what is new&quot; feed, start from <a href="https://apify.com/henryklimes/ats-jobs-feed/examples/scheduled-new-jobs-feed">Only new jobs from Stripe, Figma and Notion</a> and point it at your own companies.</p>
+<h2>A hosted lookup, when the crawl is not enough</h2>
+<p><a href="https://apify.com/henryklimes/careers-ats-detector">Careers Page &amp; ATS Detector</a> takes a list of domains and returns the careers page, the ATS, the board ID and an open-job count. It covers Greenhouse, Lever, Ashby, Workday, Workable, SmartRecruiters, Recruitee, BambooHR, Personio, Teamtailor and about 15 more, including some career-site wrappers that a short HTML script will miss. $3 per 1,000 domains (about 67 CZK).</p>
+<p>In the same run it can also fetch the jobs from the boards it finds. For a weekly check on whether a company started, stopped, or changed hiring tools, use the <a href="https://apify.com/henryklimes/careers-ats-detector/examples/weekly-hiring-changes-alert">weekly hiring-changes alert</a> example task.</p>
+<p>The shorter bulk-lookup page is <a href="../which-ats-does-a-company-use/">Which ATS does a company use?</a>.</p>
+<h2>The script</h2>
+<p>Copy this into <code>find_company_ats.py</code> and run <code>python3 find_company_ats.py</code>. It needs Python 3.9+ and no packages.</p>
+<pre><code>&quot;&quot;&quot;Find a company&#x27;s ATS and board ID from a domain. Standard library only. No API key.&quot;&quot;&quot;
+import json
+import re
+import ssl
+from html.parser import HTMLParser
+from urllib.error import HTTPError, URLError
+from urllib.parse import urljoin, urlparse
+from urllib.request import Request, urlopen
+
+UA = {
+    &quot;User-Agent&quot;: &quot;find-company-ats/1.0 (+https://dev.to/cleanrows)&quot;,
+    &quot;Accept&quot;: &quot;text/html,application/xhtml+xml,application/json&quot;,
+}
+CTX = ssl.create_default_context()
+
+ATS_HOSTS = {
+    &quot;boards.greenhouse.io&quot;: &quot;greenhouse&quot;,
+    &quot;job-boards.greenhouse.io&quot;: &quot;greenhouse&quot;,
+    &quot;boards-api.greenhouse.io&quot;: &quot;greenhouse&quot;,
+    &quot;jobs.lever.co&quot;: &quot;lever&quot;,
+    &quot;api.lever.co&quot;: &quot;lever&quot;,
+    &quot;jobs.ashbyhq.com&quot;: &quot;ashby&quot;,
+    &quot;api.ashbyhq.com&quot;: &quot;ashby&quot;,
+    &quot;apply.workable.com&quot;: &quot;workable&quot;,
+    &quot;jobs.smartrecruiters.com&quot;: &quot;smartrecruiters&quot;,
+    &quot;careers.smartrecruiters.com&quot;: &quot;smartrecruiters&quot;,
+}
+WORKDAY_RE = re.compile(r&quot;https://[a-z0-9.-]+\.myworkdayjobs\.com/[\w\-./]+&quot;, re.I)
+CAREERS_HINTS = re.compile(
+    r&quot;(career|careers|jobs|join.?us|work.?with.?us|openings|hiring)&quot;, re.I
+)
+COMMON_PATHS = (&quot;/careers&quot;, &quot;/jobs&quot;, &quot;/careers.html&quot;, &quot;/company/careers&quot;)
+SKIP = {
+    &quot;v1&quot;, &quot;v0&quot;, &quot;boards&quot;, &quot;postings&quot;, &quot;posting-api&quot;, &quot;job-board&quot;,
+    &quot;api&quot;, &quot;widget&quot;, &quot;accounts&quot;, &quot;companies&quot;, &quot;jobs&quot;,
+}
+
+
+class LinkParser(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.hrefs = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == &quot;a&quot;:
+            href = dict(attrs).get(&quot;href&quot;)
+            if href:
+                self.hrefs.append(href)
+
+
+def fetch_text(url, timeout=15):
+    req = Request(url, headers=UA)
+    with urlopen(req, timeout=timeout, context=CTX) as res:
+        return res.geturl(), res.read().decode(&quot;utf-8&quot;, &quot;replace&quot;), res.status
+
+
+def ats_from_url(url):
+    if not url:
+        return None
+    try:
+        p = urlparse(url)
+    except ValueError:
+        return None
+    host = (p.hostname or &quot;&quot;).lower()
+    if host.endswith(&quot;.myworkdayjobs.com&quot;):
+        parts = [x for x in p.path.split(&quot;/&quot;) if x and x.lower() not in {&quot;en-us&quot;, &quot;en&quot;}]
+        ident = parts[0] if parts else url
+        return {&quot;ats&quot;: &quot;workday&quot;, &quot;identifier&quot;: ident, &quot;board_url&quot;: url.split(&quot;?&quot;)[0]}
+    if host.endswith(&quot;.recruitee.com&quot;):
+        ident = host.split(&quot;.&quot;)[0]
+        if ident and ident != &quot;www&quot;:
+            return {
+                &quot;ats&quot;: &quot;recruitee&quot;,
+                &quot;identifier&quot;: ident,
+                &quot;board_url&quot;: f&quot;https://{ident}.recruitee.com&quot;,
+            }
+    kind = ATS_HOSTS.get(host)
+    if not kind:
+        return None
+    parts = [x for x in p.path.split(&quot;/&quot;) if x]
+    ident = next((x for x in parts if x not in SKIP), None)
+    if not ident:
+        return None
+    return {&quot;ats&quot;: kind, &quot;identifier&quot;: ident, &quot;board_url&quot;: url.split(&quot;?&quot;)[0]}
+
+
+def slug_parts(domain):
+    host = domain.lower().replace(&quot;https://&quot;, &quot;&quot;).replace(&quot;http://&quot;, &quot;&quot;).split(&quot;/&quot;)[0]
+    if host.startswith(&quot;www.&quot;):
+        host = host[4:]
+    return host, host.split(&quot;.&quot;)[0]
+
+
+def count_jobs(ats, ident):
+    try:
+        if ats == &quot;greenhouse&quot;:
+            _, body, _ = fetch_text(f&quot;https://boards-api.greenhouse.io/v1/boards/{ident}/jobs&quot;)
+            jobs = json.loads(body).get(&quot;jobs&quot;) or []
+            return len(jobs) if isinstance(jobs, list) else None
+        if ats == &quot;lever&quot;:
+            _, body, _ = fetch_text(f&quot;https://api.lever.co/v0/postings/{ident}?mode=json&quot;)
+            data = json.loads(body)
+            return len(data) if isinstance(data, list) else None
+        if ats == &quot;ashby&quot;:
+            _, body, _ = fetch_text(f&quot;https://api.ashbyhq.com/posting-api/job-board/{ident}&quot;)
+            jobs = json.loads(body).get(&quot;jobs&quot;) or []
+            return len(jobs) if isinstance(jobs, list) else None
+        if ats == &quot;workable&quot;:
+            _, body, _ = fetch_text(f&quot;https://apply.workable.com/api/v1/widget/accounts/{ident}&quot;)
+            jobs = json.loads(body).get(&quot;jobs&quot;) or []
+            return len(jobs) if isinstance(jobs, list) else None
+        if ats == &quot;smartrecruiters&quot;:
+            _, body, _ = fetch_text(
+                f&quot;https://api.smartrecruiters.com/v1/companies/{ident}/postings?limit=1&quot;
+            )
+            total = json.loads(body).get(&quot;totalFound&quot;)
+            return int(total) if isinstance(total, int) else None
+        if ats == &quot;recruitee&quot;:
+            _, body, _ = fetch_text(f&quot;https://{ident}.recruitee.com/api/offers/&quot;)
+            offers = json.loads(body).get(&quot;offers&quot;) or []
+            return len(offers) if isinstance(offers, list) else None
+    except (HTTPError, URLError, TimeoutError, ValueError, json.JSONDecodeError):
+        return None
+    return None
+
+
+def extract_links(base, html):
+    parser = LinkParser()
+    try:
+        parser.feed(html)
+    except Exception:
+        pass
+    return parser.hrefs + WORKDAY_RE.findall(html)
+
+
+def apply_hit(result, hit, method, url=None):
+    result.update(
+        {
+            &quot;ats&quot;: hit[&quot;ats&quot;],
+            &quot;identifier&quot;: hit[&quot;identifier&quot;],
+            &quot;board_url&quot;: hit[&quot;board_url&quot;],
+            &quot;method&quot;: method,
+        }
+    )
+    if url and not result[&quot;careers_url&quot;]:
+        result[&quot;careers_url&quot;] = url
+    result[&quot;job_count&quot;] = count_jobs(hit[&quot;ats&quot;], hit[&quot;identifier&quot;])
+    return result
+
+
+def scan_page(result, url, html, method):
+    for href in extract_links(url, html):
+        full = urljoin(url, href)
+        hit = ats_from_url(full)
+        if hit:
+            return apply_hit(result, hit, method, full)
+    return None
+
+
+def detect(domain):
+    host, label = slug_parts(domain)
+    result = {
+        &quot;domain&quot;: host,
+        &quot;careers_url&quot;: None,
+        &quot;ats&quot;: None,
+        &quot;identifier&quot;: None,
+        &quot;board_url&quot;: None,
+        &quot;job_count&quot;: None,
+        &quot;method&quot;: None,
+        &quot;error&quot;: None,
+    }
+    homepage = f&quot;https://{host}/&quot;
+    html = &quot;&quot;
+    final = homepage
+    try:
+        final, html, _ = fetch_text(homepage)
+        found = scan_page(result, final, html, &quot;homepage&quot;)
+        if found:
+            return found
+    except (HTTPError, URLError, TimeoutError, ValueError) as e:
+        result[&quot;error&quot;] = f&quot;homepage: {type(e).__name__}&quot;
+
+    to_follow = []
+    if html:
+        for href in extract_links(final, html):
+            full = urljoin(final, href)
+            if CAREERS_HINTS.search(full) or CAREERS_HINTS.search(urlparse(full).path):
+                to_follow.append(full)
+    for path in COMMON_PATHS:
+        to_follow.append(urljoin(homepage, path))
+
+    seen = set()
+    for url in to_follow:
+        key = url.split(&quot;?&quot;)[0].rstrip(&quot;/&quot;).lower()
+        if key in seen:
+            continue
+        seen.add(key)
+        if len(seen) &gt; 8:
+            break
+        try:
+            dest, page, _ = fetch_text(url, timeout=12)
+        except (HTTPError, URLError, TimeoutError, ValueError):
+            continue
+        result[&quot;careers_url&quot;] = dest
+        hit = ats_from_url(dest)
+        if hit:
+            return apply_hit(result, hit, &quot;redirect&quot;, dest)
+        found = scan_page(result, dest, page, &quot;careers_html&quot;)
+        if found:
+            return found
+
+    for ats in (&quot;greenhouse&quot;, &quot;lever&quot;, &quot;ashby&quot;, &quot;workable&quot;):
+        n = count_jobs(ats, label)
+        if isinstance(n, int) and n &gt; 0:
+            boards = {
+                &quot;greenhouse&quot;: f&quot;https://boards-api.greenhouse.io/v1/boards/{label}/jobs&quot;,
+                &quot;lever&quot;: f&quot;https://api.lever.co/v0/postings/{label}?mode=json&quot;,
+                &quot;ashby&quot;: f&quot;https://api.ashbyhq.com/posting-api/job-board/{label}&quot;,
+                &quot;workable&quot;: f&quot;https://apply.workable.com/api/v1/widget/accounts/{label}&quot;,
+            }
+            result.update(
+                {
+                    &quot;ats&quot;: ats,
+                    &quot;identifier&quot;: label,
+                    &quot;board_url&quot;: boards[ats],
+                    &quot;method&quot;: &quot;slug_probe&quot;,
+                    &quot;job_count&quot;: n,
+                    &quot;error&quot;: None,
+                }
+            )
+            return result
+
+    if not result[&quot;error&quot;]:
+        result[&quot;error&quot;] = &quot;no ATS found&quot;
+    return result
+
+
+if __name__ == &quot;__main__&quot;:
+    domains = [&quot;stripe.com&quot;, &quot;notion.so&quot;, &quot;huggingface.co&quot;, &quot;adobe.com&quot;, &quot;figma.com&quot;]
+    print(json.dumps([detect(d) for d in domains], indent=2))</code></pre>
+<p>Respect each company&#x27;s site and the ATS vendor&#x27;s terms. These endpoints exist so job boards and aggregators can read public postings; do not collect personal data, and do not hammer the APIs.</p>
+<h2>FAQ</h2>
+<h3>Do I need an API key to find a company&#x27;s ATS?</h3>
+<p>No. The script above only reads public HTML and public board APIs (Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Recruitee). None of those list endpoints requires a key.</p>
+<h3>Why did Adobe come back empty?</h3>
+<p>Adobe&#x27;s public careers experience is a JavaScript career site (Phenom). The Workday board URL is not in the static HTML, so a simple link crawler misses it. Enterprise employers often look like this.</p>
+<h3>How do I get the actual job listings once I know the ATS?</h3>
+<p>Call that ATS&#x27;s public board API with the ID the script returned, or run <a href="https://apify.com/henryklimes/ats-jobs-feed">ATS Jobs Feed</a> (and <a href="https://apify.com/henryklimes/workday-jobs-feed">Workday Jobs Scraper</a> for <code>*.myworkdayjobs.com</code> sites).</p>
+<h3>Can I watch for hiring changes over time?</h3>
+<p>Yes. Save the ATS, board ID and job count, then compare on a schedule. The Detector&#x27;s <a href="https://apify.com/henryklimes/careers-ats-detector/examples/weekly-hiring-changes-alert">weekly hiring-changes alert</a> is a ready-made version of that.</p>
+<h2>More ready-made tasks</h2>
+<p>Open one, change the input to your own, and run it:</p>
+<ul><li><a href="https://apify.com/henryklimes/careers-ats-detector/examples/find-which-ats-a-company-uses">Find which ATS a company uses</a></li><li><a href="https://apify.com/henryklimes/careers-ats-detector/examples/find-careers-pages-for-domains">Find careers pages for a list of company domains</a></li><li><a href="https://apify.com/henryklimes/careers-ats-detector/examples/companies-hiring-signal-job-counts">Count open jobs per company for sales prospecting</a></li><li><a href="https://apify.com/henryklimes/careers-ats-detector/examples/weekly-hiring-changes-alert">Alert me when a company&#x27;s hiring changes</a></li><li><a href="https://apify.com/henryklimes/ats-jobs-feed/examples/scheduled-new-jobs-feed">Only new jobs from Stripe, Figma and Notion</a></li></ul>
+  </div>
+</div>
+  </main>
+  <footer class="site">
+    <div class="wrap bar">
+      <div>© 2026 Cleanrows <a href="https://henryklimes.com" rel="author">by Jindrich Klimes</a>. Paid data Actors on the <a href="https://apify.com/henryklimes">Apify Store</a>.</div>
+      <div><a href="../llms.txt">llms.txt</a> · <a href="../feed.xml">RSS</a> · <a href="../sitemap.xml">Sitemap</a></div>
+    </div>
+  </footer>
+</body>
+</html>
