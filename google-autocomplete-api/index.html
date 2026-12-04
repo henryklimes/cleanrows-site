@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Google Autocomplete API for keyword ideas (plus YouTube, Amazon and Bing) · Cleanrows</title>
+  <meta name="description" content="The free suggest endpoints behind Google, YouTube, Amazon and Bing search boxes, how to expand one seed into hundreds of long-tail keywords and questions, and where a DIY script stops working.">
+  <link rel="canonical" href="https://henryklimes.github.io/cleanrows-site/google-autocomplete-api/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Google Autocomplete API for keyword ideas (plus YouTube, Amazon and Bing)">
+  <meta property="og:description" content="The free suggest endpoints behind Google, YouTube, Amazon and Bing search boxes, how to expand one seed into hundreds of long-tail keywords and questions, and where a DIY script stops working.">
+  <meta property="og:url" content="https://henryklimes.github.io/cleanrows-site/google-autocomplete-api/">
+  <meta property="og:site_name" content="Cleanrows">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Google Autocomplete API for keyword ideas (plus YouTube, Amazon and Bing)">
+  <meta name="twitter:description" content="The free suggest endpoints behind Google, YouTube, Amazon and Bing search boxes, how to expand one seed into hundreds of long-tail keywords and questions, and where a DIY script stops working.">
+  <link rel="alternate" type="application/rss+xml" title="Cleanrows reports" href="../feed.xml">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Google Autocomplete API for keyword ideas (plus YouTube, Amazon and Bing)",
+  "description": "The free suggest endpoints behind Google, YouTube, Amazon and Bing search boxes, how to expand one seed into hundreds of long-tail keywords and questions, and where a DIY script stops working.",
+  "url": "https://henryklimes.github.io/cleanrows-site/google-autocomplete-api/",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Cleanrows",
+    "url": "https://henryklimes.github.io/cleanrows-site/"
+  }
+}
+</script>
+</head>
+<body>
+  <header class="site">
+    <div class="wrap bar">
+      <a class="logo" href="../">Clean<span>rows</span></a>
+      <nav class="primary"><a href="../">Home</a><a href="../reports/">Reports</a><a href="https://apify.com/henryklimes">Apify Store</a></nav>
+    </div>
+  </header>
+  <main>
+    <p class="crumbs"><a href="../">Home</a> / <span>Google Autocomplete API for keyword ideas (plus YouTube, Amazon and Bing)</span></p>
+    <div class="wrap prose">
+  <div class="measure">
+    <p class="kicker">Keyword research</p>
+    <h1>Google Autocomplete API for keyword ideas (plus YouTube, Amazon and Bing)</h1>
+    <p class="meta">The free suggest endpoints behind Google, YouTube, Amazon and Bing search boxes, how to expand one seed into hundreds of long-tail keywords and questions, and where a DIY script stops working.</p>
+    <p>Every search box suggests what people type. Those suggestions are a free, fresh source of long-tail keywords and questions, and four big engines expose them as small JSON endpoints. There is no official, documented &quot;Google Autocomplete API&quot; with a key and a contract, so treat these endpoints as unofficial.</p>
+<h2>The endpoints</h2>
+<div class="table-wrap"><table><thead><tr><th>Engine</th><th>Request</th><th>Returns</th></tr></thead><tbody><tr><td>Google</td><td><code>suggestqueries.google.com/complete/search?client=chrome&amp;hl=en&amp;gl=us&amp;q=…</code></td><td>up to 15 phrases, plus Google&#x27;s relevance score</td></tr><tr><td>YouTube</td><td>same URL with <code>ds=yt</code></td><td>up to 15 video-search phrases</td></tr><tr><td>Amazon</td><td><code>completion.amazon.com/api/2017/suggestions?mid=ATVPDKIKX0DER&amp;alias=aps&amp;prefix=…</code></td><td>about 10 product-search phrases (the <code>mid</code> picks the marketplace)</td></tr><tr><td>Bing</td><td><code>api.bing.com/qsonhs.aspx?type=cb&amp;mkt=en-US&amp;q=…</code></td><td>about 8 phrases</td></tr></tbody></table></div>
+<p>One request gives you 8–15 phrases. That is not a keyword list yet.</p>
+<h2>From one seed to hundreds of ideas</h2>
+<p>The trick tools like AnswerThePublic use is to send many variations of the seed:</p>
+<ul><li><strong>Questions</strong>: <code>what coffee grinder</code>, <code>how coffee grinder</code>, <code>why coffee grinder</code>, <code>can coffee grinder</code> … (put the question word first)</li><li><strong>Prepositions</strong>: <code>coffee grinder for</code>, <code>coffee grinder with</code>, <code>coffee grinder without</code>, <code>coffee grinder near</code></li><li><strong>Comparisons</strong>: <code>coffee grinder vs</code>, <code>coffee grinder or</code>, <code>coffee grinder alternative</code></li><li><strong>A–Z</strong>: <code>coffee grinder a</code> … <code>coffee grinder z</code></li></ul>
+<p>That is about 50 requests per engine per seed. Merge the answers, drop duplicates and phrases that lost the seed words, and you typically have 150–400 ideas per seed per engine.</p>
+<p>A minimal Python version for Google:</p>
+<pre><code>import json, urllib.parse, urllib.request
+
+def google_suggest(q, hl=&quot;en&quot;, gl=&quot;us&quot;):
+    url = (&quot;https://suggestqueries.google.com/complete/search?client=chrome&quot;
+           f&quot;&amp;hl={hl}&amp;gl={gl}&amp;q={urllib.parse.quote(q)}&quot;)
+    req = urllib.request.Request(url, headers={&quot;User-Agent&quot;: &quot;Mozilla/5.0&quot;})
+    data = json.load(urllib.request.urlopen(req, timeout=15))
+    return data[1]
+
+seed = &quot;coffee grinder&quot;
+queries = [seed] + [f&quot;{w} {seed}&quot; for w in [&quot;what&quot;, &quot;how&quot;, &quot;why&quot;, &quot;can&quot;, &quot;is&quot;]] \
+        + [f&quot;{seed} {w}&quot; for w in [&quot;for&quot;, &quot;with&quot;, &quot;vs&quot;, &quot;or&quot;]] \
+        + [f&quot;{seed} {c}&quot; for c in &quot;abcdefghijklmnopqrstuvwxyz&quot;]
+ideas = sorted({s for q in queries for s in google_suggest(q) if &quot;coffee&quot; in s and &quot;grinder&quot; in s})
+print(len(ideas), ideas[:10])</code></pre>
+<h2>Where a script stops working</h2>
+<ul><li><strong>Rate limits.</strong> Fire hundreds of requests from one IP and engines start answering 429 or 403. You need pacing, retries and, at volume, a proxy.</li><li><strong>Navigation rows.</strong> Google mixes URLs (<code>https://www.amazon.com/</code>) into suggestions; filter them out.</li><li><strong>Four formats.</strong> Each engine returns a different JSON shape, and Amazon needs the right marketplace id per country.</li><li><strong>No volume.</strong> Autocomplete never tells you how often a phrase is searched. Use agreement between engines and Google&#x27;s relevance score to rank, and Google Trends for direction.</li></ul>
+<h2>The hosted version</h2>
+<p><a href="https://apify.com/henryklimes/keyword-ideas">Keyword Ideas API – Google, YouTube, Amazon &amp; Bing Autocomplete</a> does the expansion, pacing, retries and proxy fallback, queries the four engines in parallel and returns one row per unique idea with <code>sources</code>, <code>source_count</code>, <code>group</code> (questions, prepositions, comparisons, A–Z), <code>intent</code>, <code>is_question</code> and <code>google_relevance</code>. It costs $0.30 per 1,000 ideas with no start fee; one seed on Google takes about 5–10 seconds.</p>
+<p>Ready-made tasks:</p>
+<ul><li><a href="https://apify.com/henryklimes/keyword-ideas/examples/answerthepublic-alternative-questions">AnswerThePublic alternative: questions about any keyword</a></li><li><a href="https://apify.com/henryklimes/keyword-ideas/examples/youtube-keyword-ideas">YouTube keyword ideas for video titles</a></li><li><a href="https://apify.com/henryklimes/keyword-ideas/examples/amazon-keyword-research">Amazon keyword research from autocomplete</a></li></ul>
+<p>For a real example of what four engines return, see the report <a href="../reports/2026-12-04-autocomplete-ai-dev-keywords/">What developers type about AI agents, MCP servers and vibe coding</a>. See also <a href="../answerthepublic-alternative/">AnswerThePublic alternative</a> and the <a href="../google-trends-api/">Google Trends API</a> guide for checking which ideas are rising.</p>
+  </div>
+</div>
+  </main>
+  <footer class="site">
+    <div class="wrap bar">
+      <div>© 2026 Cleanrows <a href="https://henryklimes.com" rel="author">by Jindrich Klimes</a>. Paid data Actors on the <a href="https://apify.com/henryklimes">Apify Store</a>.</div>
+      <div><a href="../llms.txt">llms.txt</a> · <a href="../feed.xml">RSS</a> · <a href="../sitemap.xml">Sitemap</a></div>
+    </div>
+  </footer>
+</body>
+</html>

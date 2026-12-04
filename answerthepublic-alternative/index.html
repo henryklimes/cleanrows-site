@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AnswerThePublic alternative with Google, YouTube, Amazon and Bing data · Cleanrows</title>
+  <meta name="description" content="Get the question, preposition and comparison keyword map for any topic from live autocomplete data, deduplicated across four engines, and pay per result instead of a monthly plan.">
+  <link rel="canonical" href="https://henryklimes.github.io/cleanrows-site/answerthepublic-alternative/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="AnswerThePublic alternative with Google, YouTube, Amazon and Bing data">
+  <meta property="og:description" content="Get the question, preposition and comparison keyword map for any topic from live autocomplete data, deduplicated across four engines, and pay per result instead of a monthly plan.">
+  <meta property="og:url" content="https://henryklimes.github.io/cleanrows-site/answerthepublic-alternative/">
+  <meta property="og:site_name" content="Cleanrows">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="AnswerThePublic alternative with Google, YouTube, Amazon and Bing data">
+  <meta name="twitter:description" content="Get the question, preposition and comparison keyword map for any topic from live autocomplete data, deduplicated across four engines, and pay per result instead of a monthly plan.">
+  <link rel="alternate" type="application/rss+xml" title="Cleanrows reports" href="../feed.xml">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "AnswerThePublic alternative with Google, YouTube, Amazon and Bing data",
+  "description": "Get the question, preposition and comparison keyword map for any topic from live autocomplete data, deduplicated across four engines, and pay per result instead of a monthly plan.",
+  "url": "https://henryklimes.github.io/cleanrows-site/answerthepublic-alternative/",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Cleanrows",
+    "url": "https://henryklimes.github.io/cleanrows-site/"
+  }
+}
+</script>
+</head>
+<body>
+  <header class="site">
+    <div class="wrap bar">
+      <a class="logo" href="../">Clean<span>rows</span></a>
+      <nav class="primary"><a href="../">Home</a><a href="../reports/">Reports</a><a href="https://apify.com/henryklimes">Apify Store</a></nav>
+    </div>
+  </header>
+  <main>
+    <p class="crumbs"><a href="../">Home</a> / <span>AnswerThePublic alternative with Google, YouTube, Amazon and Bing data</span></p>
+    <div class="wrap prose">
+  <div class="measure">
+    <p class="kicker">Keyword research</p>
+    <h1>AnswerThePublic alternative with Google, YouTube, Amazon and Bing data</h1>
+    <p class="meta">Get the question, preposition and comparison keyword map for any topic from live autocomplete data, deduplicated across four engines, and pay per result instead of a monthly plan.</p>
+    <p>AnswerThePublic made autocomplete research popular: type a topic, get every question, preposition and comparison people search. Its free tier is gone and the paid plans are monthly subscriptions. If you only need the keyword map a few times a month, or you want it in a spreadsheet or a pipeline, you can build the same map from the same raw source.</p>
+<h2>What AnswerThePublic does under the hood</h2>
+<p>It sends variations of your seed to Google autocomplete and groups the answers:</p>
+<ul><li><strong>Questions</strong>: what, how, why, when, where, who, which, can, is, are, will + seed</li><li><strong>Prepositions</strong>: seed + for, with, without, to, near, like, can, is</li><li><strong>Comparisons</strong>: seed + vs, versus, or, and</li><li><strong>Alphabeticals</strong>: seed + a … z</li></ul>
+<p>Every phrase in the map is something real people typed, but there are no search volumes behind the free map.</p>
+<h2>Doing it with four engines</h2>
+<p>Google is not the only search box. In our <a href="../reports/2026-12-04-autocomplete-ai-dev-keywords/">4 December 2026 report</a>, 31–41% of the ideas for three developer topics came only from YouTube, Bing or Amazon, and only a handful were suggested by all four. YouTube adds &quot;how do I&quot; and video-style phrases; Amazon adds product, book and accessory phrases.</p>
+<p><a href="https://apify.com/henryklimes/keyword-ideas">Keyword Ideas API</a> sends the same question, preposition, comparison and A–Z variations to <strong>Google, YouTube, Amazon and Bing</strong>, merges the answers, and returns one row per idea:</p>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Example</th></tr></thead><tbody><tr><td><code>keyword</code></td><td><code>is a standing desk worth it</code></td></tr><tr><td><code>group</code></td><td><code>questions</code></td></tr><tr><td><code>sources</code></td><td><code>[&quot;bing&quot;, &quot;google&quot;, &quot;youtube&quot;]</code></td></tr><tr><td><code>source_count</code></td><td>3</td></tr><tr><td><code>intent</code></td><td><code>commercial</code></td></tr><tr><td><code>google_relevance</code></td><td>1251</td></tr></tbody></table></div>
+<p>Sort by <code>source_count</code> to find phrases with demand across channels, filter <code>is_question: true</code> for FAQ sections, and filter <code>intent: commercial</code> for comparison pages.</p>
+<h2>Cost</h2>
+<p>$0.30 per 1,000 unique ideas, no start fee, no subscription. A 300-idea map for one topic is $0.09 (about 2 CZK). Duplicates and off-topic suggestions are dropped before billing.</p>
+<p>Try it with a ready-made task: <a href="https://apify.com/henryklimes/keyword-ideas/examples/answerthepublic-alternative-questions">AnswerThePublic alternative: questions about any keyword</a>.</p>
+<h2>What it does not do</h2>
+<ul><li>No search volume or CPC. Autocomplete does not expose them; check direction with the <a href="../google-trends-api/">Google Trends API</a>.</li><li>No visual wheel. You get rows (JSON, CSV, Excel) instead.</li><li>The built-in modifier words are English. For other languages, pass your own templates such as <code>wie {seed}</code> or <code>{seed} für</code>.</li></ul>
+<p>How the endpoints work, with a short Python script: <a href="../google-autocomplete-api/">Google Autocomplete API for keyword ideas</a>.</p>
+  </div>
+</div>
+  </main>
+  <footer class="site">
+    <div class="wrap bar">
+      <div>© 2026 Cleanrows <a href="https://henryklimes.com" rel="author">by Jindrich Klimes</a>. Paid data Actors on the <a href="https://apify.com/henryklimes">Apify Store</a>.</div>
+      <div><a href="../llms.txt">llms.txt</a> · <a href="../feed.xml">RSS</a> · <a href="../sitemap.xml">Sitemap</a></div>
+    </div>
+  </footer>
+</body>
+</html>

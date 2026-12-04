@@ -5,7 +5,14 @@
   <link>https://henryklimes.github.io/cleanrows-site/</link>
   <description>Data reports and guides from Cleanrows Apify Actors.</description>
   <language>en</language>
-  <lastBuildDate>Mon, 30 Nov 2026 09:00:00 +0100</lastBuildDate>
+  <lastBuildDate>Fri, 04 Dec 2026 09:00:00 +0100</lastBuildDate>
+  <item>
+    <title>What developers type about AI agents, MCP servers and vibe coding: Google vs YouTube vs Amazon vs Bing autocomplete</title>
+    <link>https://henryklimes.github.io/cleanrows-site/reports/2026-12-04-autocomplete-ai-dev-keywords/</link>
+    <guid>https://henryklimes.github.io/cleanrows-site/reports/2026-12-04-autocomplete-ai-dev-keywords/</guid>
+    <pubDate>Fri, 04 Dec 2026 09:00:00 +0100</pubDate>
+    <description>Snapshot taken on 4 December 2026 at 12:22 CET (US, English). Data collected with Keyword Ideas API – Google, YouTube, Amazon &amp; Bing Autocomplete by…</description>
+  </item>
   <item>
     <title>AI startup hiring report — 2026-11-30</title>
     <link>https://henryklimes.github.io/cleanrows-site/reports/2026-11-30-ai-startup-hiring/</link>
@@ -40,6 +47,20 @@
     <guid>https://henryklimes.github.io/cleanrows-site/reports/2026-11-15-ai-startup-hiring/</guid>
     <pubDate>Sun, 15 Nov 2026 09:00:00 +0100</pubDate>
     <description>Snapshot of public job boards taken on 15 November 2026 at 13:11 CET. Data collected with ATS Jobs Feed by Cleanrows. Every number below comes from that…</description>
+  </item>
+  <item>
+    <title>AnswerThePublic alternative with Google, YouTube, Amazon and Bing data</title>
+    <link>https://henryklimes.github.io/cleanrows-site/answerthepublic-alternative/</link>
+    <guid>https://henryklimes.github.io/cleanrows-site/answerthepublic-alternative/</guid>
+    <pubDate>Fri, 04 Dec 2026 09:00:00 +0100</pubDate>
+    <description>Get the question, preposition and comparison keyword map for any topic from live autocomplete data, deduplicated across four engines, and pay per result instead of a monthly plan.</description>
+  </item>
+  <item>
+    <title>Google Autocomplete API for keyword ideas (plus YouTube, Amazon and Bing)</title>
+    <link>https://henryklimes.github.io/cleanrows-site/google-autocomplete-api/</link>
+    <guid>https://henryklimes.github.io/cleanrows-site/google-autocomplete-api/</guid>
+    <pubDate>Fri, 04 Dec 2026 09:00:00 +0100</pubDate>
+    <description>The free suggest endpoints behind Google, YouTube, Amazon and Bing search boxes, how to expand one seed into hundreds of long-tail keywords and questions, and where a DIY script stops working.</description>
   </item>
   <item>
     <title>How to find which ATS a company uses, from its domain</title>

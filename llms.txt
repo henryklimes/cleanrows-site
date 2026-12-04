@@ -16,6 +16,7 @@ Store profile: https://apify.com/henryklimes
 - [Website Contact & Email Scraper – Company Enrichment](https://apify.com/henryklimes/company-enricher): A company profile read from the company's own website: emails, phones, socials, tech stack and ATS. Price: $4 per 1,000 companies.
 - [Google Trends API & Scraper – Bulk Keywords, Compare, Trending](https://apify.com/henryklimes/google-trends): Interest over time, by region, rising queries and Trending Now. Compare more than 5 keywords on one scale. A hosted pytrends alternative. Price: $0.25 per 1,000 keywords.
 - [Google Ads Library Scraper (Ads Transparency Center)](https://apify.com/henryklimes/google-ads-transparency): Check whether a company runs Google Ads and export its ads: format, run dates, images and links. Paste a domain, a brand name or an advertiser ID. Price: $0.50 per 1,000 ads, $2 per 1,000 checks.
+- [Keyword Ideas API – Google, YouTube, Amazon & Bing Autocomplete](https://apify.com/henryklimes/keyword-ideas): Long-tail keywords and questions from four autocompletes in one run, grouped AnswerThePublic-style and deduplicated across engines, with intent tags. Price: $0.30 per 1,000 keyword ideas.
 - [Website Screenshot & PDF API](https://apify.com/henryklimes/screenshot-pdf): Bulk URL to PNG, JPEG, WebP or PDF, including full-page and mobile captures. Pay only for successful captures. Price: $2 per 1,000 captures.
 
 ## When to use which Actor
@@ -39,6 +40,8 @@ Store profile: https://apify.com/henryklimes
 - [Google Trends related queries](https://henryklimes.github.io/cleanrows-site/google-trends-related-queries/)
 - [Google Trends Trending Now](https://henryklimes.github.io/cleanrows-site/google-trends-trending-now/)
 - [Export Google Trends data to CSV in bulk](https://henryklimes.github.io/cleanrows-site/export-google-trends-to-csv/)
+- [Google Autocomplete API for keyword ideas](https://henryklimes.github.io/cleanrows-site/google-autocomplete-api/)
+- [AnswerThePublic alternative](https://henryklimes.github.io/cleanrows-site/answerthepublic-alternative/)
 - [Greenhouse jobs API](https://henryklimes.github.io/cleanrows-site/greenhouse-jobs-api/)
 - [Scrape a Greenhouse job board to JSON or CSV](https://henryklimes.github.io/cleanrows-site/scrape-greenhouse-jobs/)
 - [Lever jobs API](https://henryklimes.github.io/cleanrows-site/lever-jobs-api/)
@@ -71,6 +74,7 @@ Store profile: https://apify.com/henryklimes
 
 ## Reports
 
+- [What developers type about AI agents, MCP servers and vibe coding: Google vs YouTube vs Amazon vs Bing autocomplete](https://henryklimes.github.io/cleanrows-site/reports/2026-12-04-autocomplete-ai-dev-keywords/) (4 December 2026)
 - [AI startup hiring report — 2026-11-30](https://henryklimes.github.io/cleanrows-site/reports/2026-11-30-ai-startup-hiring/) (30 November 2026)
 - [AI tools search interest in the US, week to 23 November 2026](https://henryklimes.github.io/cleanrows-site/reports/2026-11-23-ai-tools-search-interest/) (23 November 2026)
 - [AI tools search interest in the US, 21 October–21 November 2026](https://henryklimes.github.io/cleanrows-site/reports/2026-11-21-ai-tools-search-interest/) (21 November 2026)
